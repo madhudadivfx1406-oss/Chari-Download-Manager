@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Chari Download Manager",
+  "version": "1.7.3",
+  "description": "Save available YouTube video and audio files, direct downloads and torrents with Chari for Windows.",
+  "permissions": [
+    "nativeMessaging",
+    "contextMenus",
+    "activeTab",
+    "storage",
+    "downloads",
+    "alarms"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chari Download Manager"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "torrent-grabber.js",
+        "media-utils.js",
+        "youtube-player.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuCf1TliRCK0oMhIaOM5doYbxzMzjsWTx+mFcJs5NqXBZFT07KJxwpUcF/mv4PKJNRF+2jJ1LmXYhI7NqVMQiHA6C/R71DQJtLEleR7RtwaaZ6y+WUaxKOALkPzAxWXCPrBiYZ4IsDjFhfIpzhJhHCFXya/r4uTiKti5wDNAU/AdU2dSLLecTa6ocQ3uRCktMRPh2QD9F4S1XpMXzI0MmhJkNI2mxqnt+94XjzRHcXJtmeOXce9+ORIcy2jXpJZehULaAxtLJQpYBr4TYKD0xMGltrfU2Q19PfQbRBIAJtb+eCSO9OkQ3qnw/B4OefvOOA/pY9SyF5/1IqbvAqpi9EQIDAQAB"
+}
