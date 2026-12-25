@@ -1,0 +1,28 @@
+# User data and generated artifacts
+.deps/
+build/
+.test/
+Data/
+TorrentData/
+TorrentEngine/
+BrowserInbox/
+BrowserStatus/
+NativeHost.json
+*.exe
+*.dll
+*.pdb
+*.part
+*.aria2
+*.log
+*.mp4
+*.torrent
+*.zip
+*.tmp
+*.bak
+.vs/
+installer/stage-*/
+installer/BuildInfo.cs
+installer/Chari Install Test */
+Button-backup-*/
+PreviousHosts.json
+MediaTools/

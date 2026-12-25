@@ -1,0 +1,11 @@
+aria2 1.37.0, bundled unmodified as a separate process.
+Copyright (C) 2006-2019 Tatsuhiro Tsujikawa and contributors.
+License: GNU GPL version 2 or later, with the included OpenSSL license.
+Official project: https://github.com/aria2/aria2
+Corresponding upstream release source: https://github.com/aria2/aria2/archive/refs/tags/release-1.37.0.tar.gz
+Official binary: https://github.com/aria2/aria2/releases/tag/release-1.37.0
+Media tools obtained separately by setup for local use
+  yt-dlp for Windows (includes bundled components)  https://github.com/yt-dlp/yt-dlp/releases
+  Deno for Windows  https://github.com/denoland/deno/releases
+  FFmpeg and FFprobe Windows essentials build  https://www.gyan.dev/ffmpeg/builds/
+Review the respective licenses before redistributing any third-party binary.
