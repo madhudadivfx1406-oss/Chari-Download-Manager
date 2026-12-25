@@ -51,3 +51,8 @@ node tests/youtube-player-test.js
 ## Licensing
 
 The original Chari code is licensed under the [MIT License](LICENSE). The installer includes unmodified aria2 1.37.0 as a separate executable under GPL-2.0-or-later. Its [upstream source archive](https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0.tar.xz) is also provided with the release. See [third-party notices](THIRD_PARTY.txt) and [license files](notices/) for details. Optional media tools retain their respective licenses.
+
+
+## Privacy Policy
+
+Read the [Chari Download Manager Privacy Policy](PRIVACY.md).
