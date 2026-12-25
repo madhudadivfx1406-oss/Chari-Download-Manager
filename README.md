@@ -1,6 +1,15 @@
 # Chari Download Manager
 
-A Windows download manager for direct files, BitTorrent and supported videos. Chari can resume interrupted transfers, capture magnet links and show a **Download** button on the YouTube player.
+**An open-source Windows x64 download manager for direct files, BitTorrent magnet links and supported media.** Chari aims to make interrupted transfers recoverable, browser handoff predictable and installation transparent.
+
+[Releases](https://github.com/madhudadivfx1406-oss/Chari-Download-Manager/releases) · [Report a bug](https://github.com/madhudadivfx1406-oss/Chari-Download-Manager/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Privacy](PRIVACY.md)
+
+> Early-stage project. The current installer is unsigned. Download only from GitHub Releases, verify its published SHA-256, and review the security prompt before running it. The project welcomes reproducible feedback from independent testers.
+
+### Why try Chari?
+- One desktop queue for resumable HTTP/HTTPS downloads and BitTorrent.
+- Edge/Chrome integration with an unpacked extension; the desktop app also works for direct links without browser integration.
+- Source code, build instructions and repeatable transfer tests are available below. Real-world speed depends on the network, server range support, storage and peers. We do not claim a universal speed advantage.
 
 **[Download Chari 2.2.2 for Windows x64](https://github.com/madhudadivfx1406-oss/Chari-Download-Manager/releases/download/v2.2.2/Chari-Setup-2.2.2-Ext1.7.3.exe)** · [Release notes and checksums](https://github.com/madhudadivfx1406-oss/Chari-Download-Manager/releases/tag/v2.2.2)
 
@@ -15,6 +24,16 @@ A Windows download manager for direct files, BitTorrent and supported videos. Ch
    ```
 
 4. Check that the extension shows **1.7.3**. Disable any older copy loaded from Downloads. Reload open video pages. When updating an extension already loaded from the installed folder, use its **Reload** button.
+
+## Desktop-only quick start
+
+Open Chari, choose Add URL, paste a downloadable HTTP/HTTPS link you have permission to retrieve, select a destination, and start. Pause and resume from the queue. To test with a large file, use a public authorized source or your own file; do not share private links or cookies in bug reports. Browser integration is optional.
+
+Confirm the file completed and compare its SHA-256 against the publisher’s checksum when available:
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\Path\To\DownloadedFile'
+```
 
 ## Use Chari
 
@@ -56,3 +75,7 @@ The original Chari code is licensed under the [MIT License](LICENSE). The instal
 ## Privacy Policy
 
 Read the [Chari Download Manager Privacy Policy](PRIVACY.md).
+
+## Help build Chari
+
+If you've successfully installed Chari, please share a short, sanitized report of your Windows version, browser integration status and what worked or failed. Try a first-contributor task in the [roadmap](ROADMAP.md), read [CONTRIBUTING.md](CONTRIBUTING.md), and use the issue templates. If the project is useful to you, a genuine GitHub star helps others discover it.
