@@ -20,6 +20,8 @@ foreach($name in $tests){
 }
 $proc.WaitForExit();Get-Content -LiteralPath $httpReport;if($proc.ExitCode){throw 'HTTP regression failed'}
 $replyPath=Join-Path $run 'native-bridge-report.txt'
+# Native messaging uses binary length-prefixed UTF-8, never a stream BOM.
+[Console]::InputEncoding=[Text.UTF8Encoding]::new($false)
 $si=[Diagnostics.ProcessStartInfo]::new($local,'chrome-extension://accddcmpihfonooamjhobolpncikkbmj/')
 $si.UseShellExecute=$false;$si.RedirectStandardInput=$true;$si.RedirectStandardOutput=$true;$si.CreateNoWindow=$true
 $p=[Diagnostics.Process]::Start($si);$msg=[Text.Encoding]::UTF8.GetBytes('{"action":"ping"}');$len=[BitConverter]::GetBytes([int]$msg.Length)
@@ -27,6 +29,6 @@ $p.StandardInput.BaseStream.Write($len,0,4);$p.StandardInput.BaseStream.Write($m
 if(!$p.WaitForExit(10000)){throw 'Browser native host did not exit'}
 $hdr=[byte[]]::new(4);if($p.StandardOutput.BaseStream.Read($hdr,0,4)-ne 4){throw 'Native response missing'};$n=[BitConverter]::ToInt32($hdr,0);if($n -le 0 -or $n -gt 8192){throw 'Invalid native response'}
 $body=[byte[]]::new($n);$o=0;while($o -lt $n){$k=$p.StandardOutput.BaseStream.Read($body,$o,$n-$o);if(!$k){throw 'Native response truncated'};$o+=$k}
-$obj=[Text.Encoding]::UTF8.GetString($body)|ConvertFrom-Json;if(!$obj.ok){throw 'Native ping failed'}
+$obj=[Text.Encoding]::UTF8.GetString($body)|ConvertFrom-Json;if(!$obj.ok){throw ('Native ping failed: '+$obj.error)}
 "PASS native messaging version $($obj.version)" | Tee-Object -FilePath $replyPath
 "All tests passed. Results: $run"
