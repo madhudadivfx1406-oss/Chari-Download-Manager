@@ -1,0 +1,66 @@
+name: Chari Windows CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Node.js for regression tests
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Build Windows desktop app
+        run: .\scripts\build.ps1
+      - name: Test direct downloads, torrents, and native bridge
+        run: .\scripts\test.ps1
+      - name: Test media integration using local fixtures
+        run: .\scripts\test-media.ps1
+      - name: Run extension regression tests
+        run: |
+          node tests/browser-warning-test.js
+          if ($LASTEXITCODE -ne 0) { throw 'Browser regression failed' }
+          node tests/media-utils-test.js
+          if ($LASTEXITCODE -ne 0) { throw 'Media utilities regression failed' }
+          node tests/youtube-player-test.js
+          if ($LASTEXITCODE -ne 0) { throw 'Player regression failed' }
+      - name: Build installer
+        run: .\installer\make.ps1
+      - name: Verify installer payload and integration
+        run: .\installer\verify.ps1
+      - name: Stage unsigned binaries and SHA-256 manifest
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP 'chari-ci'
+          New-Item -ItemType Directory -Path $out -Force | Out-Null
+          Copy-Item -LiteralPath 'build\ChariDownloadManager.exe' -Destination $out
+          Copy-Item -LiteralPath 'installer\Chari-Setup-2.2.2-Ext1.7.3.exe' -Destination $out
+          $lines = Get-ChildItem -LiteralPath $out -Filter '*.exe' | Sort-Object Name | ForEach-Object {
+            '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
+          }
+          $lines | Set-Content -LiteralPath (Join-Path $out 'SHA256SUMS.txt') -Encoding ascii
+          @('Unsigned CI build', "Commit: $env:GITHUB_SHA", "Run: $env:GITHUB_RUN_ID", "Runner: $env:RUNNER_OS / $env:RUNNER_ARCH") | Set-Content -LiteralPath (Join-Path $out 'BUILD-INFO.txt') -Encoding ascii
+      - name: Upload verified unsigned build artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: chari-windows-x64-unsigned
+          path: ${{ runner.temp }}/chari-ci/
+          if-no-files-found: error
+          retention-days: 30
