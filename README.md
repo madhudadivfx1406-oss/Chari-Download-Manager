@@ -67,6 +67,10 @@ node tests/media-utils-test.js
 node tests/youtube-player-test.js
 ```
 
+### Verified controlled reliability test
+
+The [local transfer and resume test report](docs/TRANSFER_TEST.md) documents byte-identical 32 MiB fixture transfers, including a persisted range split and migration of an existing partial queue. This is engine regression evidence, not a public internet speed benchmark or independent installation test.
+
 ## Licensing
 
 The original Chari code is licensed under the [MIT License](LICENSE). The installer includes unmodified aria2 1.37.0 as a separate executable under GPL-2.0-or-later. Its [upstream source archive](https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0.tar.xz) is also provided with the release. See [third-party notices](THIRD_PARTY.txt) and [license files](notices/) for details. Optional media tools retain their respective licenses.
