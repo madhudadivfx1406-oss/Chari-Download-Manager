@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a reproducible desktop or browser integration problem
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Please remove cookies, credentials, private links, personal paths and other sensitive information. Use a public authorized test file or local fixture."
+  - type: input
+    id: version
+    attributes:
+      label: Chari version
+      placeholder: "e.g. 2.2.2, extension 1.7.3"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows and browser versions
+      placeholder: "Windows 11 x64, Microsoft Edge version..."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Describe the exact actions using a safe public example or local test fixture.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected versus actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized error or screenshot
+      description: Remove private download URLs, cookies, tokens and local identifying details.

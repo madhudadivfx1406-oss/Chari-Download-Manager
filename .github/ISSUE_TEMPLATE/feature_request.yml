@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a practical improvement
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Explain the user's scenario and current workaround.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: How could we verify the improvement?
+      description: Include accessibility, performance, reliability or privacy concerns if relevant.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This request does not require circumventing access controls, DRM, or browser security protections.
+          required: true
